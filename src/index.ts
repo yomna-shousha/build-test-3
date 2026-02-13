@@ -1,5 +1,18 @@
+// Worker with syntax errors
+
 export default {
   async fetch(request: Request): Promise<Response> {
-    return new Response("Hello from build-test-3!");
+    // Unclosed object
+    const data = {
+      name: "test",
+      value: 123
+
+    // Missing string terminator  
+    const message = "Hello world
+
+    // Invalid operator
+    const x = +++5;
+
+    return new Response(message);
   }
 };
